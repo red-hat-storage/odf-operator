@@ -24,7 +24,7 @@ properties:
 - type: olm.package.required
   value:
     packageName: ocs-client-operator
-    versionRange: 5.0.0
+    versionRange: 5.1.0
 - type: olm.package.required
   value:
     packageName: ocs-operator
