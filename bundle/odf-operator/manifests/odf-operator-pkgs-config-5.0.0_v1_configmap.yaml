@@ -72,10 +72,6 @@ data:
     scaleUpOnInstanceOf:
       - alertmanagers.monitoring.coreos.com
       - prometheuses.monitoring.coreos.com
-  RECIPE: |
-    channel: alpha
-    csv: recipe.v0.0.1
-    pkg: recipe
   ROOK: |
     channel: alpha
     csv: rook-ceph-operator.v5.0.0
