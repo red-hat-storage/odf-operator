@@ -62,7 +62,7 @@ schema: olm.channel
 package: ocs-client-operator
 name: alpha
 entries:
-  - name: ocs-client-operator.v5.0.0
+  - name: ocs-client-operator.v5.1.0
 
 ---
 defaultChannel: alpha
@@ -129,17 +129,6 @@ package: odf-prometheus-operator
 name: beta
 entries:
   - name: odf-prometheus-operator.v5.0.0
-
----
-defaultChannel: alpha
-name: recipe
-schema: olm.package
----
-schema: olm.channel
-package: recipe
-name: alpha
-entries:
-  - name: recipe.v0.0.1
 
 ---
 defaultChannel: stable-v1.9
