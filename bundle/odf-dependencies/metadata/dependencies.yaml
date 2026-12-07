@@ -35,7 +35,3 @@ dependencies:
   value:
     packageName: odf-prometheus-operator
     version: "5.0.0"
-- type: olm.package
-  value:
-    packageName: recipe
-    version: "0.0.1"
