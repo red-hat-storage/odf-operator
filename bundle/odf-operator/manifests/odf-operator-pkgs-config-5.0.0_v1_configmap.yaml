@@ -50,7 +50,7 @@ data:
       - storageclusters.ocs.openshift.io
   OCS_CLIENT: |
     channel: alpha
-    csv: ocs-client-operator.v5.0.0
+    csv: ocs-client-operator.v5.1.0
     pkg: ocs-client-operator
     scaleUpOnInstanceOf:
       - storageclients.ocs.openshift.io
@@ -72,10 +72,6 @@ data:
     scaleUpOnInstanceOf:
       - alertmanagers.monitoring.coreos.com
       - prometheuses.monitoring.coreos.com
-  RECIPE: |
-    channel: alpha
-    csv: recipe.v0.0.1
-    pkg: recipe
   ROOK: |
     channel: alpha
     csv: rook-ceph-operator.v5.0.0

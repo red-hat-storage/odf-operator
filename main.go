@@ -136,6 +136,14 @@ func main() {
 		os.Exit(1)
 	}
 
+	if err = (&controllers.CleanupReconciler{
+		Client:            mgr.GetClient(),
+		OperatorNamespace: operatorNamespace,
+	}).SetupWithManager(mgr); err != nil {
+		setupLog.Error(err, "unable to create controller", "controller", "Cleanup")
+		os.Exit(1)
+	}
+
 	if err = (&controllers.OperatorScalerReconciler{
 		Client:            mgr.GetClient(),
 		Scheme:            mgr.GetScheme(),
