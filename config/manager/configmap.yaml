@@ -41,7 +41,7 @@ data:
       - noobaas.noobaa.io
   OCS_CLIENT: |
     channel: alpha
-    csv: ocs-client-operator.v5.0.0
+    csv: ocs-client-operator.v5.1.0
     pkg: ocs-client-operator
     scaleUpOnInstanceOf:
       - storageclients.ocs.openshift.io
