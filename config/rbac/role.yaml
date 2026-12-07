@@ -235,6 +235,14 @@ rules:
   - list
   - watch
 - apiGroups:
+  - ramendr.openshift.io
+  resources:
+  - drclusterconfigs
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
   - scale.spectrum.ibm.com
   resources:
   - clusters
