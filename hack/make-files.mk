@@ -111,10 +111,6 @@ data:
     scaleUpOnInstanceOf:
       - alertmanagers.monitoring.coreos.com
       - prometheuses.monitoring.coreos.com
-  RECIPE: |
-    channel: $(RECIPE_SUBSCRIPTION_CHANNEL)
-    csv: $(RECIPE_SUBSCRIPTION_CSVNAME)
-    pkg: $(RECIPE_SUBSCRIPTION_PACKAGE)
   ROOK: |
     channel: $(ROOK_SUBSCRIPTION_CHANNEL)
     csv: $(ROOK_SUBSCRIPTION_CSVNAME)
@@ -163,10 +159,6 @@ dependencies:
   value:
     packageName: $(PROMETHEUS_SUBSCRIPTION_PACKAGE)
     version: "$(subst v,,$(PROMETHEUS_BUNDLE_VERSION))"
-- type: olm.package
-  value:
-    packageName: $(RECIPE_SUBSCRIPTION_PACKAGE)
-    version: "$(subst v,,$(RECIPE_BUNDLE_VERSION))"
 endef
 export ODF_DEPENDENCIES_YAML
 
@@ -323,17 +315,6 @@ package: $(PROMETHEUS_SUBSCRIPTION_PACKAGE)
 name: $(PROMETHEUS_SUBSCRIPTION_CHANNEL)
 entries:
   - name: $(PROMETHEUS_SUBSCRIPTION_CSVNAME)
-
----
-defaultChannel: $(RECIPE_SUBSCRIPTION_CHANNEL)
-name: $(RECIPE_SUBSCRIPTION_PACKAGE)
-schema: olm.package
----
-schema: olm.channel
-package: $(RECIPE_SUBSCRIPTION_PACKAGE)
-name: $(RECIPE_SUBSCRIPTION_CHANNEL)
-entries:
-  - name: $(RECIPE_SUBSCRIPTION_CSVNAME)
 
 ---
 defaultChannel: $(IBM_ODF_SUBSCRIPTION_CHANNEL)
