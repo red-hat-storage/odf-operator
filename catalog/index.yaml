@@ -131,17 +131,6 @@ entries:
   - name: odf-prometheus-operator.v5.0.0
 
 ---
-defaultChannel: alpha
-name: recipe
-schema: olm.package
----
-schema: olm.channel
-package: recipe
-name: alpha
-entries:
-  - name: recipe.v0.0.1
-
----
 defaultChannel: stable-v1.9
 name: ibm-storage-odf-operator
 schema: olm.package

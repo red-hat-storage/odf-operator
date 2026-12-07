@@ -43,10 +43,6 @@ properties:
     versionRange: 5.0.0
 - type: olm.package.required
   value:
-    packageName: recipe
-    versionRange: 0.0.1
-- type: olm.package.required
-  value:
     packageName: rook-ceph-operator
     versionRange: 5.0.0
 - type: olm.bundle.object
