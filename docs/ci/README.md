@@ -16,7 +16,8 @@ Recheck these mappings before a later rotation:
 - **GSM collection:** `cluster-secrets-odf-aws-06-may-2026`.
 - **Group inside that collection:** `new`.
 - **Owning Rover group:** `odf-devs`.
-- **AWS credential field to confirm with `sm list`:** `new/--dot--awscred`.
+- **AWS credential field:** `new/--dot--awscred`, confirmed with `sm list` on
+  2026-12-15. Recheck the field before each rotation.
   CI consumes it as `$CLUSTER_PROFILE_DIR/.awscred`.
 - **Sync target:** namespace `ci` on the `non_app_ci` cluster group, using
   `sync_to_cluster: true`.
@@ -81,6 +82,34 @@ aws_access_key_id = REPLACE_WITH_NEW_ACCESS_KEY_ID
 aws_secret_access_key = REPLACE_WITH_NEW_SECRET_ACCESS_KEY
 ```
 
+If the new key was downloaded as an AWS IAM CSV, convert its single credential
+row into the file above. Set both paths explicitly; the destination must be a
+new file in an existing private directory outside the repository. This example
+requires Python 3 and creates the file with owner-only read/write permissions:
+
+```bash
+export AWS_CREDENTIALS_CSV='/absolute/private/path/downloaded-access-keys.csv'
+export AWS_CREDENTIALS_FILE='/absolute/private/path/odf-aws-credentials'
+python3 - <<'PY'
+import csv
+import os
+
+with open(os.environ['AWS_CREDENTIALS_CSV'], newline='', encoding='utf-8-sig') as f:
+    rows = list(csv.DictReader(f))
+if len(rows) != 1:
+    raise SystemExit('Expected exactly one AWS credential row.')
+key = rows[0]['Access key ID'].strip()
+secret = rows[0]['Secret access key'].strip()
+if not key or not secret:
+    raise SystemExit('The AWS credential pair is incomplete.')
+fd = os.open(os.environ['AWS_CREDENTIALS_FILE'],
+             os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+with os.fdopen(fd, 'w') as f:
+    f.write('[default]\naws_access_key_id = ' + key + '\n'
+            'aws_secret_access_key = ' + secret + '\n')
+PY
+```
+
 Use `[default]` inside this file. The name `odf-aws` selects the CI cluster
 profile; it is not the section name in `.awscred`. Use restrictive file
 permissions, and keep credential values out of shell history, logs, Git, and
@@ -138,6 +167,10 @@ This profile uses a synced bundle. Allow **1–2 hours** for propagation and che
 the [periodic CI secret bootstrap job][bootstrap] for a successful run that
 started after the update and covered the relevant build clusters. A successful
 `sm update` alone does not confirm propagation.
+
+This is an internal Prow job, so its history requires OpenShift sign-in to the
+internal job viewer; it is hidden from public Prow. Its configured interval is
+30 minutes, but that is not a guarantee that all targets have synchronized.
 
 After synchronization, request a fresh AWS CI run on an appropriate
 `odf-operator` PR:
@@ -207,7 +240,7 @@ and Test Platform to publish a working replacement.
 [secrets]: https://docs.ci.openshift.org/how-tos/adding-a-new-secret-to-ci-gsm/
 [cluster-guide]: https://docs.ci.openshift.org/how-tos/adding-a-cluster-profile/#storing-aws-credentials
 [aws-rotation]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html
-[bootstrap]: https://prow.ci.openshift.org/?job=periodic-ci-secret-bootstrap
+[bootstrap]: https://deck-internal.ci.openshift.org/?job=periodic-ci-secret-bootstrap
 [odf-ci]: https://github.com/openshift/release/blob/main/ci-operator/config/red-hat-storage/odf-operator/red-hat-storage-odf-operator-main.yaml
 [odf-job]: https://github.com/openshift/release/blob/main/ci-operator/jobs/red-hat-storage/odf-operator/red-hat-storage-odf-operator-main-presubmits.yaml
 [filename-decoding]: https://github.com/openshift/ci-tools/blob/main/cmd/ci-secret-bootstrap/main.go#L1643
