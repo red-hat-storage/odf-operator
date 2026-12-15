@@ -43,6 +43,11 @@ oc create -f config/samples/ocs-storagecluster-storagesystem.yaml
 
 ## Development
 
+### OpenShift CI credentials
+
+See the [odf-aws credential rotation guide](docs/ci/README.md) for the current
+Google Secret Manager procedure and CI validation steps.
+
 ### Build
 
 #### ODF Operator
