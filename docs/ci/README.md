@@ -195,6 +195,18 @@ jobs and their cleanup to finish. If the profile runs on multiple build
 clusters, confirm propagation to all relevant targets before retiring the old
 key. Also account for any other tools using that same IAM key.
 
+Treat jobs that started during the synchronization window as using the old
+profile until verified otherwise. In particular, successful installation and
+ODF tests do not prove that the base credential was replaced: the AWS workflow
+can create a separate IAM user and credentials for the installer. Later
+console-log gathering and cleanup verification read the base `.awscred` file
+directly. Retiring the old base key during that run can therefore break the
+post steps even when installation, tests, and cluster destruction all succeed.
+Inspect the IAM cleanup log as well: that step can report success after AWS
+authentication errors while leaving the per-run installer user, access key,
+and policy behind. Recheck those resources with a working credential before
+considering cleanup complete.
+
 ## 5. Retire the previous key and handle rollback
 
 After synchronization and successful CI validation, review the old key's
@@ -222,6 +234,14 @@ and Test Platform to publish a working replacement.
   encoded field name, and bootstrap job before modifying any CI configuration.
 - **Authentication works but CI fails:** check the IAM permissions, workflow
   failure, and cleanup result. Keep the previous key available while diagnosing.
+- **Tests pass but AWS post steps report invalid credentials:** compare the job
+  start time with synchronization and old-key retirement. `AuthFailure` from
+  `GetConsoleOutput` or `UnrecognizedClientException` from `GetResources` can
+  indicate that a run still holds the retired base key. Check CloudTrail for
+  the credential used by that run and the time of key deactivation or deletion.
+  After confirming synchronization, start a fresh run. If the old key was
+  deleted, it cannot be reactivated; keep the replacement in GSM and verify
+  cleanup using the replacement rather than trying to restore the deleted key.
 - **Unexpected secret state or synchronization failure:** contact Test Platform
   in `#forum-ocp-testplatform` with metadata and job links, without secret values.
 
