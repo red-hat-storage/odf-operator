@@ -2,15 +2,15 @@ dependencies:
 - type: olm.package
   value:
     packageName: ocs-tls-profiles
-    version: "5.0.0"
+    version: "5.1.0"
 - type: olm.package
   value:
     packageName: ocs-operator
-    version: "5.0.0"
+    version: "5.1.0"
 - type: olm.package
   value:
     packageName: rook-ceph-operator
-    version: "5.0.0"
+    version: "5.1.0"
 - type: olm.package
   value:
     packageName: ocs-client-operator
@@ -18,7 +18,7 @@ dependencies:
 - type: olm.package
   value:
     packageName: noobaa-operator
-    version: "5.23.0"
+    version: "6.1.0"
 - type: olm.package
   value:
     packageName: csi-addons
@@ -26,12 +26,12 @@ dependencies:
 - type: olm.package
   value:
     packageName: odf-external-snapshotter-operator
-    version: "5.0.0"
+    version: "5.1.0"
 - type: olm.package
   value:
     packageName: cephcsi-operator
-    version: "5.0.0"
+    version: "5.1.0"
 - type: olm.package
   value:
     packageName: odf-prometheus-operator
-    version: "5.0.0"
+    version: "5.1.0"
