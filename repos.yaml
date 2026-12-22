@@ -1,0 +1,33 @@
+# repos.yaml for red-hat-storage/odf-operator.
+# Opened by the ADLC onboarding pipeline. Your team owns this file from here (DLR-0013).
+# Change settings here and rerun `fullsend repos install`. Do not edit
+# .fullsend/config.yaml or the generated workflow files by hand.
+version: 1
+
+defaults:
+  inference:
+    auth: vertex-wif
+
+  config:
+    inference:
+      project: it-gcp-adlc
+
+    # Built-in agents: triage, code, review, fix, retro, prioritize.
+    # Delete an entry to turn that agent on.
+    agents:
+      - name: retro
+        enabled: false
+      - name: prioritize
+        enabled: false
+
+github:
+  fullsend_ref: v0.60.0
+  config:
+    tracker:
+      github:
+        allowed_targets: {}   # this repository only
+  repos:
+    - name: red-hat-storage/odf-operator
+      config:
+        inference:
+          wif_provider: projects/99586216838/locations/global/workloadIdentityPools/fullsend-inference/providers/gh-red-hat-storage-odf-operator
