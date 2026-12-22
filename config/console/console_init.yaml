@@ -28,11 +28,11 @@ spec:
                   sleep 1
                 done
 
-                LAST_HASH=$(md5sum /opt/app-root/etc/nginx.d/*.conf 2>/dev/null | sort | md5sum)
-                echo "Nginx is up. Monitoring config changes."
+                LAST_HASH=$(md5sum /opt/app-root/etc/nginx.d/*.conf /var/serving-cert/tls.crt 2>/dev/null | sort | md5sum)
+                echo "Nginx is up. Monitoring config and certificate changes."
 
                 while true; do
-                  CURRENT_HASH=$(md5sum /opt/app-root/etc/nginx.d/*.conf 2>/dev/null | sort | md5sum)
+                  CURRENT_HASH=$(md5sum /opt/app-root/etc/nginx.d/*.conf /var/serving-cert/tls.crt 2>/dev/null | sort | md5sum)
                   if [ "$CURRENT_HASH" != "$LAST_HASH" ]; then
                     if nginx -t && nginx -s reload; then
                       LAST_HASH="$CURRENT_HASH"
