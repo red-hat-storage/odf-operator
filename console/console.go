@@ -196,7 +196,7 @@ func GetConsolePluginCR(consolePort int32, serviceNamespace string) *consolev1.C
 }
 
 func GetBasePath(clusterVersion string) string {
-	if strings.Contains(clusterVersion, "4.24") || strings.Contains(clusterVersion, "5.1") {
+	if strings.Contains(clusterVersion, "5.2") {
 		return COMPATIBILITY_BASE_PATH
 	}
 
